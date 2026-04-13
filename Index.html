@@ -1,0 +1,225 @@
+import { useState } from "react";
+import { Instagram, Phone, X } from "lucide-react";
+import profilePhoto from "@/assets/profile-photo.png";
+import escuelaPrimaria from "@/assets/escuela-primaria.jpg";
+import escuelaArlt from "@/assets/escuela-arlt.jpg";
+import colegioFatima from "@/assets/colegio-fatima.jpg";
+import universidadUnpaz from "@/assets/universidad-unpaz.jpg";
+import poe from "@/assets/poe.jpg";
+import nietzsche from "@/assets/nietzsche.jpg";
+import borges from "@/assets/borges.jpg";
+import libroCanto from "@/assets/libro-canto.jpg";
+import libroManada from "@/assets/libro-manada.jpg";
+import libroLlamado from "@/assets/libro-llamado.jpg";
+
+const navItems = [
+  { label: "Escuelas", href: "#escuelas" },
+  { label: "Libros", href: "#libros" },
+  { label: "Mis Estudios", href: "#estudios" },
+  { label: "Referentes", href: "#referentes" },
+  { label: "Contacto", href: "#contacto" },
+];
+
+const books = [
+  {
+    title: "El Canto del Muerto",
+    cover: libroCanto,
+    sinopsis:
+      "En un pueblo remoto y olvidado, el canto fue prohibido. Nadie recuerda exactamente cuándo comenzó la maldición, pero todos saben lo que ocurre: quien se atreve a cantar, muere al poco tiempo. Las voces se apagaron, los músicos desaparecieron, y el silencio se convirtió en ley. Hasta que alguien, sin saberlo, tararea una melodía antigua...",
+  },
+  {
+    title: "La Manada",
+    cover: libroManada,
+    sinopsis:
+      "Año 1400. Un joven ve cómo su aldea es arrasada por un grupo de mercenarios despiadados. Secuestrado y arrastrado como prisionero, es obligado a servir a quienes destruyeron todo lo que amaba. Pero dentro de él arde una furia silenciosa. Uno a uno, comenzará a acabar con cada miembro de la manada que lo capturó.",
+  },
+  {
+    title: "El Llamado",
+    cover: libroLlamado,
+    sinopsis:
+      "En una ciudad densamente poblada, las desapariciones se multiplican sin explicación. Personas de todas las edades comienzan a caminar hacia un mismo punto, como si algo invisible las convocara. Quienes las siguen descubren algo perturbador: cada persona que se mueve escucha la voz de un ser querido que desapareció recientemente. ¿Qué hay al final del camino?",
+  },
+];
+
+const Index = () => {
+  const [openBook, setOpenBook] = useState<number | null>(null);
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Nav */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
+        <div className="max-w-6xl mx-auto flex justify-center gap-1 sm:gap-4 py-3 px-2">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="px-3 py-1.5 text-sm sm:text-base font-['Cinzel'] text-muted-foreground hover:text-primary transition-colors border border-transparent hover:border-border rounded"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section className="pt-24 pb-16 px-4">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12">
+          <div className="w-56 h-56 sm:w-64 sm:h-64 flex-shrink-0 border-2 border-primary rounded overflow-hidden">
+            <img src={profilePhoto} alt="Santiago Benjamin Martinez" className="w-full h-full object-cover" width={256} height={256} />
+          </div>
+          <div className="text-center md:text-left">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary tracking-wider">
+              Santiago Benjamin Martinez
+            </h1>
+            <div className="gold-line mt-4 w-full" />
+            <p className="mt-4 text-lg text-muted-foreground italic">Escritor &amp; Docente</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Escuelas */}
+      <section id="escuelas" className="py-16 px-4 scroll-mt-16">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center text-primary tracking-widest mb-2">
+            Escuelas en que Trabajo
+          </h2>
+          <div className="gold-line mb-12" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { name: 'Primaria N°2 "José Hernández"', img: escuelaPrimaria },
+              { name: "Comunidad Educativa Roberto Arlt", img: escuelaArlt },
+              { name: "Colegio Parroquial Nuestra Señora de Fátima", img: colegioFatima },
+            ].map((school) => (
+              <div key={school.name} className="border border-border rounded overflow-hidden bg-card hover:border-primary transition-colors">
+                <img src={school.img} alt={school.name} className="w-full h-48 object-cover" loading="lazy" width={512} height={512} />
+                <div className="p-4 text-center">
+                  <h3 className="font-['Cinzel'] text-sm sm:text-base text-foreground">{school.name}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Libros */}
+      <section id="libros" className="py-16 px-4 scroll-mt-16 bg-card">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center text-primary tracking-widest mb-2">
+            Mis Libros
+          </h2>
+          <div className="gold-line mb-12" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            {books.map((book, i) => (
+              <div
+                key={book.title}
+                className="flex flex-col items-center cursor-pointer book-hover"
+                onClick={() => setOpenBook(i)}
+              >
+                <div className="w-48 h-64 sm:w-52 sm:h-72 border-2 border-border rounded overflow-hidden hover:border-primary transition-colors">
+                  <img src={book.cover} alt={book.title} className="w-full h-full object-cover" loading="lazy" width={512} height={768} />
+                </div>
+                <p className="mt-3 font-['Cinzel'] text-foreground text-center text-sm">{book.title}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Estudios */}
+      <section id="estudios" className="py-16 px-4 scroll-mt-16 bg-card">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center text-primary tracking-widest mb-2">
+            Mis Estudios
+          </h2>
+          <div className="gold-line mb-12" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="border border-border rounded overflow-hidden hover:border-primary transition-colors">
+              <img src={escuelaArlt} alt="Comunidad Educativa Roberto Arlt" className="w-full h-52 object-cover" loading="lazy" width={512} height={512} />
+              <div className="p-5">
+                <h3 className="font-['Cinzel'] text-primary text-lg">Egresado</h3>
+                <p className="text-muted-foreground mt-1">Comunidad Educativa Roberto Arlt</p>
+              </div>
+            </div>
+            <div className="border border-border rounded overflow-hidden hover:border-primary transition-colors">
+              <img src={universidadUnpaz} alt="Universidad Nacional de José C. Paz" className="w-full h-52 object-cover" loading="lazy" width={512} height={512} />
+              <div className="p-5">
+                <h3 className="font-['Cinzel'] text-primary text-lg">Recibido</h3>
+                <p className="text-muted-foreground mt-1">Universidad Nacional de José C. Paz</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Referentes */}
+      <section id="referentes" className="py-16 px-4 scroll-mt-16">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center text-primary tracking-widest mb-2">
+            Referentes
+          </h2>
+          <div className="gold-line mb-12" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            {[
+              { name: "Edgar Allan Poe", img: poe },
+              { name: "Friedrich Nietzsche", img: nietzsche },
+              { name: "Jorge Luis Borges", img: borges },
+            ].map((ref) => (
+              <div key={ref.name} className="flex flex-col items-center">
+                <div className="w-44 h-56 border-2 border-border rounded overflow-hidden hover:border-primary transition-colors">
+                  <img src={ref.img} alt={ref.name} className="w-full h-full object-cover" loading="lazy" width={512} height={640} />
+                </div>
+                <p className="mt-3 font-['Cinzel'] text-foreground text-center">{ref.name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Book Modal */}
+      {openBook !== null && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-4" onClick={() => setOpenBook(null)}>
+          <div className="relative max-w-lg w-full bg-card border border-primary rounded-lg p-6 sm:p-8" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setOpenBook(null)} className="absolute top-3 right-3 text-muted-foreground hover:text-primary transition-colors">
+              <X className="w-5 h-5" />
+            </button>
+            <div className="flex flex-col sm:flex-row gap-6">
+              <img src={books[openBook].cover} alt={books[openBook].title} className="w-36 h-48 object-cover rounded border border-border flex-shrink-0 mx-auto sm:mx-0" width={144} height={192} />
+              <div>
+                <h3 className="font-['Cinzel'] text-xl text-primary mb-1">{books[openBook].title}</h3>
+                <p className="text-xs text-muted-foreground mb-3">SBM</p>
+                <p className="text-foreground text-sm leading-relaxed">{books[openBook].sinopsis}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Contacto */}
+      <section id="contacto" className="py-16 px-4 scroll-mt-16">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold text-primary tracking-widest mb-2">
+            Contacto
+          </h2>
+          <div className="gold-line mb-10" />
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
+            <a href="tel:+5411555501234" className="flex items-center gap-3 text-foreground hover:text-primary transition-colors">
+              <Phone className="w-5 h-5 text-primary" />
+              <span>+54 11 5555-01234</span>
+            </a>
+            <a href="https://instagram.com/pelucas.mart" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-foreground hover:text-primary transition-colors">
+              <Instagram className="w-5 h-5 text-primary" />
+              <span>@pelucas.mart</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border py-6 text-center">
+        <p className="text-sm text-muted-foreground">© 2026 Santiago Benjamin Martinez. Todos los derechos reservados.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default Index;
